@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HolidayHours from '../components/HolidayHours.astro';
+import { HOLIDAY_SCHEMA } from '../data/holiday-hours';
 
 const stores = [
   {
@@ -109,6 +111,7 @@ const restaurantSchemas = stores.map((s) => ({
     opens: h.opens,
     closes: h.closes,
   })),
+  specialOpeningHoursSpecification: HOLIDAY_SCHEMA[s.slug],
   potentialAction: {
     '@type': 'OrderAction',
     target: s.orderUrl,
@@ -165,6 +168,7 @@ const restaurantSchemas = stores.map((s) => ({
 
               <!-- Hours -->
               <div class="mt-6 space-y-1">
+                <HolidayHours store={store.slug} class="text-sm" />
                 {store.hours.map((h) => (
                   <div class="flex items-center gap-4 text-sm">
                     <span class="text-charcoal font-heading font-semibold uppercase tracking-wider w-24">{h.day}</span>

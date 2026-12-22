@@ -1,0 +1,17 @@
+---
+import { HOLIDAY_ROWS, LAST_DAY } from '../data/holiday-hours';
+const { store, class: cls = '' } = Astro.props;
+---
+<span class={`block ${cls}`} data-holiday-until={LAST_DAY}>
+  <span class="block font-semibold text-light">Christmas hours</span>
+  {HOLIDAY_ROWS[store].map(([d, t]) => (
+    <span class="flex justify-between gap-4 max-w-[300px] text-grey"><span>{d}</span><span class="whitespace-nowrap">{t}</span></span>
+  ))}
+  <span class="block font-semibold text-light mt-2">Usual hours</span>
+</span>
+<script>
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+  document.querySelectorAll<HTMLElement>('[data-holiday-until]').forEach((el) => {
+    if (today > el.dataset.holidayUntil!) el.remove();
+  });
+</script>
