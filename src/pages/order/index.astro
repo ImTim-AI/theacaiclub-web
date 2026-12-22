@@ -710,7 +710,7 @@ import Layout from '../../layouts/Layout.astro';
   }
 
   function applySchedule(s){
-    var open=s&&s.isAcceptingOrders, hrs=(s&&s.todayOpeningHours)||'';
+    var open=s&&s.isAcceptingOrders, hrs=(s&&s.todayOpeningHours)||''; if(hrs==='Closed')hrs='';
     var st=$('openState');st.textContent=open?'Store is open':'Closed';st.className='open'+(open?' is-open':'');
     $('openHours').textContent=hrs;
     document.querySelectorAll('[data-costatus]').forEach(function(el){el.textContent=(open?'Open':'Closed')+(hrs?(' · '+hrs):'');el.className='open'+(open?' is-open':'');});
@@ -1002,7 +1002,7 @@ import Layout from '../../layouts/Layout.astro';
   function renderPicker(q){
     q=(q||'').toLowerCase();
     var rows=LOC.filter(function(l){return shortName(l.name).toLowerCase().indexOf(q)>=0||(l.addressLine1||'').toLowerCase().indexOf(q)>=0;}).map(function(l){
-      var s=sched[l.id], st=s?((s.isAcceptingOrders?'Open':'Closed')+(s.todayOpeningHours?(' · '+s.todayOpeningHours):'')):'';
+      var s=sched[l.id], st=s?((s.isAcceptingOrders?'Open':'Closed')+(s.todayOpeningHours&&s.todayOpeningHours!=='Closed'?(' · '+s.todayOpeningHours):'')):'';
       var addr=[l.addressLine1,l.countyTown,l.postCode].filter(Boolean).join(', ');
       return '<div class="prow" data-loc="'+l.id+'"><div><div class="pn">'+esc(shortName(l.name))+'</div><div class="pa">'+esc(addr)+'</div><div class="ps '+(s&&s.isAcceptingOrders?'open is-open':'open')+'">'+esc(st)+'</div></div><div class="pchev">›</div></div>';
     }).join('');
